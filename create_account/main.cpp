@@ -16,6 +16,16 @@ struct Accounts {
     string password = "";
     string email = "";
     
+    bool equals(const Accounts& compare_acc) {
+        
+        bool status;
+        
+        status = email == compare_acc.email;
+        
+        return(status);
+        
+    }
+    
     
     
 };
@@ -156,6 +166,8 @@ int main()
 		getline(cin, password);
 		cout << "Email: ";
 		getline(cin, email);
+        
+        
 
 //		write_account_to_file(first_name, last_name, password, email);
         // i need to make an accounts object with the new entry and pass it in to the new function
@@ -165,14 +177,32 @@ int main()
         new_user_entry.password = password;
         new_user_entry.email = email;
         
-        new_vec_for_accounts.push_back(new_user_entry);
-		cout << endl << email << " was added for "
-			<< first_name + ' ' + last_name << endl << endl;
-
-		cout << "Enter another account? (y/n): ";
-		cin >> another;
-		cin.ignore();
-		cout << endl;
+        // here is where i want to use the new Accounts vector that the user just created to check with the other
+        bool similarity = false;
+        for (Accounts& check_similarity : vec_entries) {
+//            bool similarity = false;
+            if(check_similarity.equals(new_user_entry)) {
+                cout << "Your email has been used before, please enter new account information" << endl;
+                similarity = true;
+                break;
+            }
+            
+        }
+        
+        if(similarity) {
+            continue;
+        }
+        else {
+            
+            new_vec_for_accounts.push_back(new_user_entry);
+            cout << endl << email << " was added for "
+            << first_name + ' ' + last_name << endl << endl;
+            
+            cout << "Enter another account? (y/n): ";
+            cin >> another;
+            cin.ignore();
+            cout << endl;
+        }
 	}
     // write the data to the file first then display it
     write_accounts_to_file(new_vec_for_accounts);
