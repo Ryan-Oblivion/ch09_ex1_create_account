@@ -206,6 +206,9 @@ int main()
 	}
     // write the data to the file first then display it
     write_accounts_to_file(new_vec_for_accounts);
-	display_accounts(first_name, last_name, password, email, vec_entries);
+    
+    // needed to read the data from the file again and then save it to a new vector of accounts that will display the old accounts and the new accounts the user just entered.
+    vector<Accounts> vec_entries_updated = read_accounts_from_file();
+	display_accounts(first_name, last_name, password, email, vec_entries_updated);
 //    write_accounts_to_file(new_vec_for_accounts);
 }
